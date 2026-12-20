@@ -47,11 +47,29 @@ func LoadConfig() *Config {
 		},
 		Providers: []ProviderConfig{
 			{
+				Name:    "dsprp",
+				BaseURL: "http://localhost:4000/v1",
+				Adapter: adapter.TransparentAdapter(),
+				APIKeys: ParseAPIKeys(os.Getenv("DEEPSEEKER_API_KEY")),
+				Models: []ModelSpec{
+					{Code: "v4.1flash", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+				},
+			},
+			{
 				Name:    "aisrp",
-				BaseURL: "http://localhost:9003/v1",
+				BaseURL: "http://localhost:2048/v1",
 				Adapter: adapter.TransparentAdapter(),
 				APIKeys: ParseAPIKeys(os.Getenv("AISRP_API_KEYS")),
 				Models: []ModelSpec{
+					{Code: "gemini-4-hydrogen-search-url", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-4-hydrogen-search", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-4-hydrogen", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-helium-search-url", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-helium-search", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-helium", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-flash-latest-search-url", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-flash-lite-latest-search-url", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
+					{Code: "gemini-pro-latest-search-url", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
 					{Code: "gemini-flash-latest-search", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
 					{Code: "gemini-flash-lite-latest-search", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
 					{Code: "gemini-pro-latest-search", InputType: []string{"text", "image"}, OutputType: []string{"text"}},
